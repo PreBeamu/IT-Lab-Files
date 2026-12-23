@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lab 2-1 [HTML & CSS]</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap");
+
+            body {
+                font-family: "Kanit", sans-serif;
+                font-size: 12px;
+                margin: 0;
+            }
+
+            .container {
+                width: 70%;
+                height: 100vh;
+                display: flex;
+                justify-self: center;
+                justify-items: center;
+                align-items: center;
+            }
+
+            img {
+                width: 100%;
+                aspect-ratio: 16/9;
+                object-fit: cover;
+                border-radius: 5px;
+            }
+
+            h1 {
+                color: white;
+                margin-top: 7px;
+                margin-bottom: 7px;
+            }
+
+            .grid-box {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .box {
+                background-color: black;
+                border-radius: 10px;
+                padding: 2px 15px 15px 15px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <div class="grid-box">
+                <div class="box">
+                    <h1>Pad Krapow</h1>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSskYh_37rjXt_Y39Jk2wFfmZQ4Fv0e2p-XC8iwKtklJ3eUy2OOxvjKdgg&s=10">
+                </div>
+                <div class="box">
+                    <h1>Salmon Sashimi</h1>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW51HSa_h1J_pRLwq1xF1HocQ5dh9r_AUP6ZpbMnkuP7z4Z3gmCMt2IYA&s=10">
+                </div>
+                <div class="box">
+                    <h1>Dango</h1>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDD0e2i9gLU5ki5-91xakN7hGjwmkh00f4K0oiP3vC9Q&s=10">
+                </div>
+                <div class="box">
+                    <h1>Pad Thai</h1>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdaQE16WAmURkkx4_hG4F1u8VRmzmMlCz0KYvnHTjZYXEcc0AR81m0JF4&s=10">
+                </div>
+                <div class="box">
+                    <h1>Beef Wellington</h1>
+                    <img src="https://assets-dam.foodthinkers.com/HO1WTJM3/at/wzsjhk2cbrwxs87v6mhmg4j/the-ultimate-beef-wellington__hero-image.jpg">
+                </div>
+                <div class="box">
+                    <h1>Red Velvet Cake</h1>
+                    <img src="https://www.recipetineats.com/tachyon/2016/06/Red-Velvet-Layer-Cake_4.jpg">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

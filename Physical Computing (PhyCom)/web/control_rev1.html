@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IOT Dashboard</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="bower_components/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="bower_components/snackbarjs/dist/snackbar.min.css">
+    <link rel="stylesheet" type="text/css" href="bower_components/titatoggle/dist/titatoggle-dist-min.css">
+    <link rel="stylesheet" type="text/css" href="bower_components/bootstrap-material-design/dist/css/roboto.min.css">
+    <link rel="stylesheet" type="text/css" href="bower_components/bootstrap-material-design/dist/css/ripples.min.css">
+    <link rel="stylesheet" type="text/css" href="bower_components/bootstrap-material-design/dist/css/material-fullpalette.min.css">
+    <link rel="stylesheet" type="text/css" href="bower_components/nouislider/distribute/nouislider.min.css">
+    <style>
+        .slider-wrapper {
+            margin: 20px 0;
+            padding: 0 10%;
+        }
+        .color-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="padding-top: 30px;">
+        <div class="text-center">
+            <h1>Publish Service</h1>
+
+            <div style="margin: 15px 0; font-size: 18px;">
+                <div>
+                    <strong>Broker:</strong>
+                    <span id="broker-name">-</span>
+                </div>
+                <div>
+                    <strong>Topic:</strong>
+                    <span id="topic-name">-</span>
+                </div>
+            </div>
+
+            <div style="margin: 15px 0;">
+                <span id="connection-status" class="label label-danger" style="font-size: 16px;">Disconnected</span>
+            </div>
+            <button class="btn btn-material-green-500" id="connect-button">Connect</button>
+            <button class="btn btn-material-red-500" id="disconnect-button" disabled>Disconnect</button>
+            <hr>
+
+            <!-- Red Slider -->
+            <div class="slider-wrapper">
+                <div class="color-label text-danger">Red: <span id="val-r">0</span></div>
+                <div id="slider-r"></div>
+            </div>
+
+            <!-- Green Slider -->
+            <div class="slider-wrapper">
+                <div class="color-label text-success">Green: <span id="val-g">0</span></div>
+                <div id="slider-g"></div>
+            </div>
+
+            <!-- Blue Slider -->
+            <div class="slider-wrapper">
+                <div class="color-label text-primary">Blue: <span id="val-b">0</span></div>
+                <div id="slider-b"></div>
+            </div>
+
+            <h3 style="margin-top: 25px;">RGB: <span id="rgb-display">0, 0, 0</span></h3>
+            
+            <button class="btn btn-material-cyan-500 publish-button" id="publish-button" data-value="0,0,0">Publish
+                <div class="ripple-wrapper"></div>
+            </button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="bower_components/jquery/dist/jquery.min.js"></script>
+    <script src="mqttws31.js" type="text/javascript"></script>
+    <script type="text/javascript" src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="bower_components/nouislider/distribute/nouislider.min.js"></script>
+    <script type="text/javascript" src="bower_components/snackbarjs/dist/snackbar.min.js"></script>
+    <script type="text/javascript" src="bower_components/bootstrap-material-design/dist/js/material.min.js"></script>
+    <script type="text/javascript" src="bower_components/bootstrap-material-design/dist/js/ripples.min.js"></script>
+    <script type="text/javascript">
+        $(function() {
+            $.material.init();
+
+            var MQTTbroker = 'mqtt-dashboard.com';
+            var MQTTport = 8884;
+            var MQTTpublishTopic = 'beamu/test';
+
+            $('#broker-name').text(MQTTbroker + ':' + MQTTport);
+            $('#topic-name').text(MQTTpublishTopic);
+
+            var client = new Paho.MQTT.Client(MQTTbroker, MQTTport,
+                "myclientid_012" + parseInt(Math.random() * 100, 10));
+
+            var isConnected = false;
+            var statusShow = document.getElementById('connection-status');
+            var connectButton = document.getElementById('connect-button');
+            var disconnectButton = document.getElementById('disconnect-button');
+
+            function updateConnectionStatus(connected, message) {
+                isConnected = connected;
+                $(statusShow).text(message || (connected ? 'Connected' : 'Disconnected'));
+                $(statusShow)
+                    .toggleClass('label-success', connected)
+                    .toggleClass('label-danger', !connected);
+                $(connectButton).prop('disabled', connected);
+                $(disconnectButton).prop('disabled', !connected);
+                $('.publish-button').prop('disabled', !connected);
+            }
+
+            client.onConnectionLost = function (responseObject) {
+                updateConnectionStatus(false, 'Disconnected');
+                console.log("Connection lost: " + responseObject.errorMessage);
+            };
+
+            function connectMQTT() {
+                updateConnectionStatus(false, 'Connecting...');
+                var options = {
+                    timeout: 3,
+                    useSSL: true,
+                    onSuccess: function () {
+                        updateConnectionStatus(true, 'Connected');
+                        console.log("mqtt connected");
+                    },
+                    onFailure: function (message) {
+                        updateConnectionStatus(false, 'Connection Failed');
+                        console.log("Connection failed, ERROR: " + message.errorMessage);
+                    }
+                };
+                client.connect(options);
+            }
+
+            $(connectButton).click(function () {
+                if (!isConnected) connectMQTT();
+            });
+
+            $(disconnectButton).click(function () {
+                if (isConnected) {
+                    client.disconnect();
+                    updateConnectionStatus(false, 'Disconnected');
+                }
+            });
+
+            var rgb = { r: 0, g: 0, b: 0 };
+
+            function updateRGBPayload() {
+                var payload = rgb.r + ',' + rgb.g + ',' + rgb.b;
+                $('#rgb-display').text(payload);
+                $('#publish-button').data('value', payload);
+            }
+
+            var sliderConfig = {
+                start: 0,
+                connect: "lower",
+                step: 1,
+                range: { 'min': 0, 'max': 255 }
+            };
+
+            var sliderR = document.getElementById('slider-r');
+            var sliderG = document.getElementById('slider-g');
+            var sliderB = document.getElementById('slider-b');
+
+            noUiSlider.create(sliderR, sliderConfig);
+            noUiSlider.create(sliderG, sliderConfig);
+            noUiSlider.create(sliderB, sliderConfig);
+
+            sliderR.noUiSlider.on('update', function (values, handle) {
+                rgb.r = parseInt(values[handle], 10);
+                $('#val-r').text(rgb.r);
+                updateRGBPayload();
+            });
+
+            sliderG.noUiSlider.on('update', function (values, handle) {
+                rgb.g = parseInt(values[handle], 10);
+                $('#val-g').text(rgb.g);
+                updateRGBPayload();
+            });
+
+            sliderB.noUiSlider.on('update', function (values, handle) {
+                rgb.b = parseInt(values[handle], 10);
+                $('#val-b').text(rgb.b);
+                updateRGBPayload();
+            });
+
+            $('.publish-button').click(function () {
+                if (!isConnected) {
+                    $.snackbar({ content: 'กรุณา Connect ก่อน Publish' });
+                    return;
+                }
+
+                var value = String($(this).data('value'));
+                var message = new Paho.MQTT.Message(value);
+                message.destinationName = MQTTpublishTopic;
+                client.send(message);
+
+                $.snackbar({ content: 'Published: ' + value });
+            });
+        });
+    </script>
+</body>
+</html>

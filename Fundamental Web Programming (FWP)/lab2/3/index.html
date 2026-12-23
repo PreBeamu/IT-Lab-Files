@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lab 2-3 [HTML & CSS]</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap");
+
+            body {
+                font-family: "Kanit", sans-serif;
+                font-size: 16px;
+                margin: 0;
+            }
+
+            .container {
+                height: 100vh;
+                display: flex;
+                justify-self: center;
+                justify-items: center;
+                align-items: center;
+            }
+
+            .calendar {
+                width: 680px;
+                background-color: white;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            }
+
+            .hmonth {
+                background-color: rgb(63, 122, 218);
+                color: white;
+                text-align: center;
+                padding: 18px 16px;
+                font-size: 28px;
+                font-weight: 700;
+            }
+
+            table {
+                width: 680px;
+                border-collapse: collapse;
+            }
+
+            th {
+                color: rgb(40, 68, 93);
+                background-color: rgb(227, 240, 252);
+                border: 1px solid rgb(205, 214, 224);
+                padding: 12px 6px;
+                font-weight: 600;
+            }
+
+            td {
+                width: 97px;
+                height: 50px;
+                vertical-align: top;
+                padding: 10px 12px;
+                border: 1px solid rgb(113, 122, 133);
+                font-size: 25px;
+                font-weight: 700;
+                color: rgb(24, 24, 24);
+                background-color: rgb(250, 250, 250);
+            }
+
+            td.omonth {
+                color: rgb(168, 173, 179);
+                background-color: rgb(242, 243, 245);
+                font-weight: 400;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <div class="calendar">
+                <div class="hmonth">ตุลาคม 2570</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>อาทิตย์</th>
+                            <th>จันทร์</th>
+                            <th>อังคาร</th>
+                            <th>พุธ</th>
+                            <th>พฤหัสบดี</th>
+                            <th>ศุกร์</th>
+                            <th>เสาร์</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="omonth">26</td>
+                            <td class="omonth">27</td>
+                            <td class="omonth">28</td>
+                            <td class="omonth">29</td>
+                            <td class="omonth">30</td>
+                            <td>1</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>8</td>
+                            <td>9</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>11</td>
+                            <td>12</td>
+                            <td>13</td>
+                            <td>14</td>
+                            <td>15</td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td>18</td>
+                            <td>19</td>
+                            <td>20</td>
+                            <td>21</td>
+                            <td>22</td>
+                            <td>23</td>
+                        </tr>
+                        <tr>
+                            <td>24</td>
+                            <td>25</td>
+                            <td>26</td>
+                            <td>27</td>
+                            <td>28</td>
+                            <td>29</td>
+                            <td>30</td>
+                        </tr>
+                        <tr>
+                            <td>31</td>
+                            <td class="omonth">1</td>
+                            <td class="omonth">2</td>
+                            <td class="omonth">3</td>
+                            <td class="omonth">4</td>
+                            <td class="omonth">5</td>
+                            <td class="omonth">6</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </body>
+
+</html>
